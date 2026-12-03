@@ -1,0 +1,10 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+coverage/
+*.log
+
+# Environment files & local secrets
+.env
+.env.*
+!.env.example

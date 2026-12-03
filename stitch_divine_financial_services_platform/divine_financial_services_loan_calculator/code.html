@@ -1,0 +1,657 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Calculator — Divine Financial Services</title>
+  <meta name="description" content="Calculate your monthly EMI, total interest, and yearly amortization schedule for Personal, Home, Business, and MSME loans with Divine Financial Services.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1F3A',
+        'royal-blue': '#1E40AF',
+        'gold': '#C8962E',
+        'gold-soft': '#FFEED7',
+        'on-gold-soft': '#412D00',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0B1F3A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F314D',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#1E40AF',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#001453',
+        'light-tertiary': '#7C5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEED7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FB',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF9FB',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E4E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#C4C6CE',
+        'light-inverse-surface': '#0B1F3A',
+        'light-inverse-on-surface': '#F2F0F3',
+        'dark-primary': '#B5C7EA',
+        'dark-on-primary': '#071C36',
+        'dark-primary-container': '#0B1F3A',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#B8C4FF',
+        'dark-on-secondary': '#002584',
+        'dark-secondary-container': '#173BAB',
+        'dark-on-secondary-container': '#DDE1FF',
+        'dark-tertiary': '#F5BE53',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#2B1C00',
+        'dark-on-tertiary-container': '#FFEED7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131315',
+        'dark-on-background': '#E4E2E5',
+        'dark-surface': '#131315',
+        'dark-surface-dim': '#131315',
+        'dark-surface-bright': '#39393B',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#292A2C',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E4E2E5',
+        'dark-surface-variant': '#44474D',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474D',
+        'dark-inverse-surface': '#E4E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'accordion-toggle': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'accordion-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Bar (Shell Parity with Home.html) -->
+  <header class="sticky top-0 z-50 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md min-h-[76px]">
+        <!-- Company Logo -->
+        <a href="../home/Home.html#home" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-blue rounded-sm">
+          <div class="w-10 h-10 rounded bg-navy flex items-center justify-center shrink-0 border border-gold">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L3 6.5V12C3 17.25 6.84 22.05 12 23.25C17.16 22.05 21 17.25 21 12V6.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M8.5 14.5L11 12L13 13.5L16.5 9.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M14 9.5H16.5V12" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-navy leading-tight">Divine Financial</span>
+            <span class="font-label text-label-sm text-royal-blue tracking-wider uppercase leading-tight">Services</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home/Home.html#home" class="font-headline text-label-md text-light-on-surface-variant hover:text-royal-blue transition-colors duration-state-change">Home</a>
+          <a href="../home/Home.html#about" class="font-headline text-label-md text-light-on-surface-variant hover:text-royal-blue transition-colors duration-state-change">About Us</a>
+          <a href="../home/Home.html#our-services" class="font-headline text-label-md text-light-on-surface-variant hover:text-royal-blue transition-colors duration-state-change">Our Services</a>
+          <a href="../home/Home.html#loan-solutions" class="font-headline text-label-md text-navy hover:text-royal-blue transition-colors duration-state-change">Loan Solutions</a>
+          <a href="../home/Home.html#loan-recovery" class="font-headline text-label-md text-light-on-surface-variant hover:text-royal-blue transition-colors duration-state-change">Loan Recovery</a>
+          <a href="../home/Home.html#contact" class="font-headline text-label-md text-light-on-surface-variant hover:text-royal-blue transition-colors duration-state-change">Contact Us</a>
+        </nav>
+
+        <!-- Header CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../home/Home.html#loan-inquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-headline text-label-lg shadow-sm hover:bg-royal-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Get a Loan</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" class="hidden lg:hidden pb-gutter-lg pt-gutter-sm border-t border-light-surface-variant">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../home/Home.html#home" class="mobile-nav-link px-3 py-2 rounded font-headline text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Home</a>
+          <a href="../home/Home.html#about" class="mobile-nav-link px-3 py-2 rounded font-headline text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">About Us</a>
+          <a href="../home/Home.html#our-services" class="mobile-nav-link px-3 py-2 rounded font-headline text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Our Services</a>
+          <a href="../home/Home.html#loan-solutions" class="mobile-nav-link px-3 py-2 rounded font-headline text-label-lg text-navy hover:bg-light-surface-container-low">Loan Solutions</a>
+          <a href="../home/Home.html#loan-recovery" class="mobile-nav-link px-3 py-2 rounded font-headline text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Loan Recovery</a>
+          <a href="../home/Home.html#contact" class="mobile-nav-link px-3 py-2 rounded font-headline text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Contact Us</a>
+          <a href="../home/Home.html#loan-inquiry" class="mobile-nav-link mt-gutter-xs inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-headline text-label-lg">
+            <span data-design-text-token="label-lg">Get a Loan</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Compact Page Header -->
+    <section class="bg-gradient-to-r from-navy to-royal-blue text-light-on-primary py-section-sm lg:py-section-md border-b border-gold/30">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-light-primary-container border border-gold/40">
+              <span class="material-symbols-outlined text-gold text-[16px]" aria-hidden="true">calculate</span>
+              <span class="font-label text-label-sm text-gold-soft uppercase tracking-wider">Financial Planning Tool</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile lg:text-headline-xl text-light-on-primary text-balance">
+              Loan &amp; EMI Calculator
+            </h1>
+            <p class="font-body text-body-lg text-light-on-primary-container text-pretty">
+              Estimate your monthly installment, total interest payable, and repayment schedule before submitting your loan inquiry.
+            </p>
+          </div>
+          <a href="../home/Home.html#loan-solutions" class="self-start md:self-auto inline-flex items-center gap-gutter-xs font-headline text-label-lg text-gold-soft hover:text-light-on-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>All Loan Solutions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Calculator Workspace -->
+    <section class="py-section-sm lg:py-section-md bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Calculator Controls -->
+          <div class="lg:col-span-7 p-gutter-lg sm:p-gutter-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-gutter-xl">
+            <!-- Quick Loan Presets -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-navy">Quick Category Presets</span>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <button type="button" data-preset-type="Home Loan" data-preset-amount="3500000" data-preset-rate="8.5" data-preset-tenure="20" class="calc-preset-btn px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-headline text-label-md text-navy hover:border-royal-blue hover:bg-light-secondary-container transition-colors">
+                  Home Loan · 8.5%
+                </button>
+                <button type="button" data-preset-type="Personal Loan" data-preset-amount="500000" data-preset-rate="11.5" data-preset-tenure="4" class="calc-preset-btn px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-headline text-label-md text-navy hover:border-royal-blue hover:bg-light-secondary-container transition-colors">
+                  Personal Loan · 11.5%
+                </button>
+                <button type="button" data-preset-type="Business Loan" data-preset-amount="1500000" data-preset-rate="13.0" data-preset-tenure="5" class="calc-preset-btn px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-headline text-label-md text-navy hover:border-royal-blue hover:bg-light-secondary-container transition-colors">
+                  Business / MSME · 13.0%
+                </button>
+                <button type="button" data-preset-type="Loan Against Property" data-preset-amount="2500000" data-preset-rate="9.5" data-preset-tenure="15" class="calc-preset-btn px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-headline text-label-md text-navy hover:border-royal-blue hover:bg-light-secondary-container transition-colors">
+                  Property Loan · 9.5%
+                </button>
+              </div>
+            </div>
+
+            <!-- Loan Type Dropdown -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-navy">Loan Category</span>
+              <select id="calc-loan-type" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-royal-blue focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                <option value="Home Loan">Home Loan</option>
+                <option value="Personal Loan">Personal Loan</option>
+                <option value="Business Loan">Business Loan</option>
+                <option value="Mortgage Loan">Mortgage Loan</option>
+                <option value="Loan Against Property">Loan Against Property</option>
+                <option value="Education Loan">Education Loan</option>
+                <option value="Vehicle Loan">Vehicle Loan</option>
+                <option value="Gold Loan">Gold Loan</option>
+                <option value="Working Capital Loan">Working Capital Loan</option>
+                <option value="MSME Loan">MSME Loan</option>
+                <option value="Debt Consolidation Assistance">Debt Consolidation Assistance</option>
+                <option value="Customized Loan Solutions">Customized Loan Solutions</option>
+              </select>
+            </label>
+
+            <!-- Loan Amount Slider + Input -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <label for="calc-amount-input" class="font-label text-label-md text-navy">Loan Amount (INR)</label>
+                <div class="relative flex items-center w-44">
+                  <span class="absolute left-3 font-mono text-mono-md text-light-on-surface-variant pointer-events-none">₹</span>
+                  <input id="calc-amount-input" type="number" min="50000" max="50000000" step="25000" value="2500000" class="w-full pl-7 pr-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-navy text-right tabular-nums focus:border-royal-blue focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                </div>
+              </div>
+              <input id="calc-amount-range" type="range" min="50000" max="50000000" step="25000" value="2500000" aria-label="Loan amount slider" class="w-full accent-royal-blue cursor-pointer">
+              <div class="flex justify-between font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                <span>₹50,000</span>
+                <span>₹2.5 Cr</span>
+                <span>₹5 Cr</span>
+              </div>
+            </div>
+
+            <!-- Interest Rate Slider + Input -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <label for="calc-rate-input" class="font-label text-label-md text-navy">Interest Rate (% p.a.)</label>
+                <div class="relative flex items-center w-32">
+                  <input id="calc-rate-input" type="number" min="6" max="24" step="0.1" value="8.5" class="w-full pl-3 pr-7 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-navy text-right tabular-nums focus:border-royal-blue focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                  <span class="absolute right-3 font-mono text-mono-md text-light-on-surface-variant pointer-events-none">%</span>
+                </div>
+              </div>
+              <input id="calc-rate-range" type="range" min="6" max="24" step="0.1" value="8.5" aria-label="Interest rate slider" class="w-full accent-royal-blue cursor-pointer">
+              <div class="flex justify-between font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                <span>6.0%</span>
+                <span>15.0%</span>
+                <span>24.0%</span>
+              </div>
+            </div>
+
+            <!-- Loan Tenure Slider + Input -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <label for="calc-tenure-input" class="font-label text-label-md text-navy">Loan Tenure (Years)</label>
+                <div class="relative flex items-center w-32">
+                  <input id="calc-tenure-input" type="number" min="1" max="30" step="1" value="15" class="w-full pl-3 pr-10 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-navy text-right tabular-nums focus:border-royal-blue focus:ring-2 focus:ring-light-secondary-container focus:outline-none">
+                  <span class="absolute right-3 font-label text-label-sm text-light-on-surface-variant pointer-events-none">Yrs</span>
+                </div>
+              </div>
+              <input id="calc-tenure-range" type="range" min="1" max="30" step="1" value="15" aria-label="Loan tenure slider" class="w-full accent-royal-blue cursor-pointer">
+              <div class="flex justify-between font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                <span>1 Yr</span>
+                <span>15 Yrs</span>
+                <span>30 Yrs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Results & Breakdown -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Monthly EMI Hero Card -->
+            <div class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-navy text-light-on-primary border border-gold/40 shadow-lg flex flex-col gap-gutter-lg">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-gold uppercase tracking-wider">Estimated Monthly EMI</span>
+                  <div id="res-emi" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary tabular-nums">
+                    ₹24,618
+                  </div>
+                </div>
+                <div class="w-12 h-12 rounded bg-light-primary-container border border-gold/40 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-gold text-[24px]" aria-hidden="true">payments</span>
+                </div>
+              </div>
+
+              <!-- 3-Metric Summary -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-on-primary-container/20">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-primary-container">Principal</span>
+                  <span id="res-principal" class="font-mono text-mono-md text-light-on-primary tabular-nums">₹25,00,000</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-primary-container">Total Interest</span>
+                  <span id="res-interest" class="font-mono text-mono-md text-gold tabular-nums">₹19,31,328</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-primary-container">Total Payable</span>
+                  <span id="res-total" class="font-mono text-mono-md text-light-on-primary tabular-nums">₹44,31,328</span>
+                </div>
+              </div>
+
+              <!-- Principal vs Interest Visual Bar -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="flex items-center gap-1.5 text-light-on-primary-container">
+                    <span class="w-2.5 h-2.5 rounded-full bg-royal-blue inline-block"></span>
+                    Principal (<span id="pct-principal" class="tabular-nums">56%</span>)
+                  </span>
+                  <span class="flex items-center gap-1.5 text-gold-soft">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span>
+                    Interest (<span id="pct-interest" class="tabular-nums">44%</span>)
+                  </span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-primary-container overflow-hidden flex">
+                  <div id="bar-principal" class="h-full bg-royal-blue" style="width: 56%;"></div>
+                  <div id="bar-interest" class="h-full bg-gold" style="width: 44%;"></div>
+                </div>
+              </div>
+
+              <!-- CTA -->
+              <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+                <a href="../home/Home.html#loan-inquiry" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-gold text-on-gold-soft font-headline text-label-lg shadow-sm hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Apply for This Loan</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="../home/Home.html#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded border border-light-on-primary-container/40 text-light-on-primary font-headline text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+                  <span>Consult</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Advisory Note -->
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-royal-blue text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Figures shown are indicative estimates. Final interest rates and tenure depend on credit assessment and partner lender policies.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yearly Amortization Schedule -->
+        <div class="mt-gutter-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-surface-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-navy">Yearly Amortization Schedule</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Annual breakdown of principal repayment, interest cost, and closing balance.</p>
+            </div>
+            <button id="toggle-schedule-btn" type="button" class="self-start sm:self-auto px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-headline text-label-md text-navy hover:border-royal-blue transition-colors">
+              Show All Years
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant font-headline text-label-md text-navy">
+                  <th class="px-gutter-lg py-3">Year</th>
+                  <th class="px-gutter-lg py-3 text-right">Principal Paid</th>
+                  <th class="px-gutter-lg py-3 text-right">Interest Paid</th>
+                  <th class="px-gutter-lg py-3 text-right">Total Payment</th>
+                  <th class="px-gutter-lg py-3 text-right">Closing Balance</th>
+                </tr>
+              </thead>
+              <tbody id="amortization-body" class="divide-y divide-light-surface-variant font-mono text-mono-md text-light-on-surface tabular-nums">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Shell Parity with Home.html) -->
+  <footer class="bg-navy text-light-on-primary border-t border-gold/30">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section-sm lg:py-section-md">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-on-primary-container/20">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-light-primary-container flex items-center justify-center border border-gold">
+              <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L3 6.5V12C3 17.25 6.84 22.05 12 23.25C17.16 22.05 21 17.25 21 12V6.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M8.5 14.5L11 12L13 13.5L16.5 9.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-primary">Divine Financial Services</span>
+              <span class="font-label text-label-sm text-gold uppercase tracking-wider">Loan &amp; Recovery Consultancy</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-primary-container max-w-sm">
+            Reliable, transparent, and customer-oriented financial consultancy for individuals, businesses, and lending institutions.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-gold">Quick Links</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <li><a href="../home/Home.html#home" class="hover:text-light-on-primary transition-colors">Home</a></li>
+            <li><a href="../home/Home.html#about" class="hover:text-light-on-primary transition-colors">About Us</a></li>
+            <li><a href="../home/Home.html#why-choose-us" class="hover:text-light-on-primary transition-colors">Why Choose Us</a></li>
+            <li><a href="../home/Home.html#how-it-works" class="hover:text-light-on-primary transition-colors">How It Works</a></li>
+            <li><a href="../home/Home.html#faq" class="hover:text-light-on-primary transition-colors">FAQ</a></li>
+            <li><a href="../home/Home.html#contact" class="hover:text-light-on-primary transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-gold">Loan Services</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <li><a href="../home/Home.html#loan-solutions" class="hover:text-light-on-primary transition-colors">Personal Loan</a></li>
+            <li><a href="../home/Home.html#loan-solutions" class="hover:text-light-on-primary transition-colors">Business Loan</a></li>
+            <li><a href="../home/Home.html#loan-solutions" class="hover:text-light-on-primary transition-colors">Home Loan</a></li>
+            <li><a href="../home/Home.html#loan-solutions" class="hover:text-light-on-primary transition-colors">Mortgage Loan</a></li>
+            <li><a href="../home/Home.html#loan-solutions" class="hover:text-light-on-primary transition-colors">Education Loan</a></li>
+            <li><a href="../home/Home.html#loan-solutions" class="hover:text-light-on-primary transition-colors">MSME Loan</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-gold">Loan Recovery &amp; Contact</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <li><a href="../home/Home.html#loan-recovery" class="hover:text-light-on-primary transition-colors">Loan Recovery Management</a></li>
+            <li><a href="../home/Home.html#loan-recovery" class="hover:text-light-on-primary transition-colors">EMI Collection Support</a></li>
+            <li class="pt-gutter-xs font-mono text-mono-md text-light-on-primary tabular-nums">+91 98765 43210</li>
+            <li>advisory@divinefinancialservices.in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-body-sm text-light-on-primary-container">
+        <p>© 2026 Divine Financial Services. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="../home/Home.html#contact" class="hover:text-gold transition-colors">Privacy Policy</a>
+          <a href="../home/Home.html#contact" class="hover:text-gold transition-colors">Terms and Conditions</a>
+          <a href="../home/Home.html#contact" class="hover:text-gold transition-colors">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var amountInput = document.getElementById('calc-amount-input');
+      var amountRange = document.getElementById('calc-amount-range');
+      var rateInput = document.getElementById('calc-rate-input');
+      var rateRange = document.getElementById('calc-rate-range');
+      var tenureInput = document.getElementById('calc-tenure-input');
+      var tenureRange = document.getElementById('calc-tenure-range');
+      var loanTypeSelect = document.getElementById('calc-loan-type');
+
+      var resEmi = document.getElementById('res-emi');
+      var resPrincipal = document.getElementById('res-principal');
+      var resInterest = document.getElementById('res-interest');
+      var resTotal = document.getElementById('res-total');
+      var pctPrincipal = document.getElementById('pct-principal');
+      var pctInterest = document.getElementById('pct-interest');
+      var barPrincipal = document.getElementById('bar-principal');
+      var barInterest = document.getElementById('bar-interest');
+      var tbody = document.getElementById('amortization-body');
+      var toggleScheduleBtn = document.getElementById('toggle-schedule-btn');
+      var showAllYears = false;
+
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function calculate() {
+        var P = Math.max(50000, Math.min(50000000, Number(amountInput.value) || 50000));
+        var annualRate = Math.max(1, Math.min(36, Number(rateInput.value) || 8.5));
+        var years = Math.max(1, Math.min(30, Math.round(Number(tenureInput.value) || 1)));
+
+        var r = annualRate / 12 / 100;
+        var n = years * 12;
+        var emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        var totalPayable = emi * n;
+        var totalInterest = totalPayable - P;
+
+        var pPct = Math.round((P / totalPayable) * 100);
+        var iPct = 100 - pPct;
+
+        resEmi.textContent = formatINR(emi);
+        resPrincipal.textContent = formatINR(P);
+        resInterest.textContent = formatINR(totalInterest);
+        resTotal.textContent = formatINR(totalPayable);
+
+        pctPrincipal.textContent = pPct + '%';
+        pctInterest.textContent = iPct + '%';
+        barPrincipal.style.width = pPct + '%';
+        barInterest.style.width = iPct + '%';
+
+        // Build yearly schedule
+        var balance = P;
+        var rowsHtml = '';
+        var displayYears = showAllYears ? years : Math.min(years, 5);
+        for (var y = 1; y <= years; y++) {
+          var yearPrincipal = 0;
+          var yearInterest = 0;
+          for (var m = 1; m <= 12; m++) {
+            var interestForMonth = balance * r;
+            var principalForMonth = emi - interestForMonth;
+            balance = Math.max(0, balance - principalForMonth);
+            yearPrincipal += principalForMonth;
+            yearInterest += interestForMonth;
+          }
+          if (y <= displayYears) {
+            rowsHtml += '<tr class="hover:bg-light-surface-container-low">' +
+              '<td class="px-gutter-lg py-3 font-headline text-navy">Year ' + y + '</td>' +
+              '<td class="px-gutter-lg py-3 text-right">' + formatINR(yearPrincipal) + '</td>' +
+              '<td class="px-gutter-lg py-3 text-right">' + formatINR(yearInterest) + '</td>' +
+              '<td class="px-gutter-lg py-3 text-right">' + formatINR(yearPrincipal + yearInterest) + '</td>' +
+              '<td class="px-gutter-lg py-3 text-right font-semibold text-navy">' + formatINR(balance) + '</td>' +
+              '</tr>';
+          }
+        }
+        tbody.innerHTML = rowsHtml;
+        if (years <= 5) {
+          toggleScheduleBtn.classList.add('hidden');
+        } else {
+          toggleScheduleBtn.classList.remove('hidden');
+          toggleScheduleBtn.textContent = showAllYears ? 'Show First 5 Years' : 'Show All ' + years + ' Years';
+        }
+      }
+
+      function syncPair(inputEl, rangeEl) {
+        rangeEl.addEventListener('input', function () {
+          inputEl.value = rangeEl.value;
+          calculate();
+        });
+        inputEl.addEventListener('input', function () {
+          rangeEl.value = inputEl.value;
+          calculate();
+        });
+      }
+
+      syncPair(amountInput, amountRange);
+      syncPair(rateInput, rateRange);
+      syncPair(tenureInput, tenureRange);
+
+      document.querySelectorAll('.calc-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loanTypeSelect.value = btn.getAttribute('data-preset-type');
+          amountInput.value = amountRange.value = btn.getAttribute('data-preset-amount');
+          rateInput.value = rateRange.value = btn.getAttribute('data-preset-rate');
+          tenureInput.value = tenureRange.value = btn.getAttribute('data-preset-tenure');
+          calculate();
+        });
+      });
+
+      toggleScheduleBtn.addEventListener('click', function () {
+        showAllYears = !showAllYears;
+        calculate();
+      });
+
+      calculate();
+    })();
+  </script>
+
+
+</body></html>
